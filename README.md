@@ -15,18 +15,28 @@ Local RAG web app for answering employee leave policy questions using hybrid sea
 
 
 ## Terminal 1 - RUN BACKEND
-- python -m venv .venv     
-- install 
-- (.venv) PS ...\AI-Engineering-Portfolio\01-Leave-Policy-RAG> pip install -r backend\requirements.txt                                                  
+
+Virtual Environment Setup
+- python -m venv .venv
+- PS ...\AI-Engineering-Portfolio\01-Leave-Policy-RAG> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+- PS ...\AI-Engineering-Portfolio\01-Leave-Policy-RAG> .\.venv\Scripts\Activate.ps1     
+
+Install 
+- (.venv) PS ...\AI-Engineering-Portfolio\01-Leave-Policy-RAG> pip install -r backend\requirements.txt     
+
+Push to Vector DB
 - (.venv) PS ...\AI-Engineering-Portfolio\01-Leave-Policy-RAG> python backend\store_embeddings.py
+
+Run the backend
 - (.venv) PS ...\AI-Engineering-Portfolio\01-Leave-Policy-RAG> python -m uvicorn backend.main:app --reload                                                              
 - Uvicorn running on http://127.0.0.1:8000
 
 
 ## Terminal 2 - RUN FE
 - no need of virtual env for FE
+- PS ...\AI-Engineering-Portfolio\01-Leave-Policy-RAG\frontend>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 - npm i
-- (.venv) PS ...\AI-Engineering-Portfolio\01-Leave-Policy-RAG\frontend> npm run dev
+- PS ...\AI-Engineering-Portfolio\01-Leave-Policy-RAG\frontend> npm run dev
 - Local:   http://localhost:5173/
 
 
